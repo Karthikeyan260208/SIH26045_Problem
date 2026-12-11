@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP-SAKTI Sahayak | SIH26045</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo">IP</span><div><b>IP-SAKTI</b><small>Sahayak</small></div></div>
+    <nav id="nav">
+      <button data-page="dashboard" class="active" data-i18n="nav_dashboard">Dashboard</button>
+      <button data-page="assistant" data-i18n="nav_assistant">AI Legal Assistant</button>
+      <button data-page="classify" data-i18n="nav_classify">Formulation Classification</button>
+      <button data-page="ip" data-i18n="nav_ip">Intellectual Property</button>
+      <button data-page="abs" data-i18n="nav_abs">ABS &amp; Benefit Sharing</button>
+      <button data-page="kb" data-i18n="nav_kb">Knowledge Database</button>
+      <button data-page="trust" data-i18n="nav_trust">Source Verification</button>
+      <button data-page="expert" data-i18n="nav_expert">Expert Assistance</button>
+      <button data-page="settings" data-i18n="nav_settings">Settings</button>
+    </nav>
+    <div class="side-foot">Ministry of Ayush<br>SIH 2026 · SIH26045</div>
+  </aside>
+
+  <div class="main">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <input id="globalSearch" type="search" placeholder="Search knowledge resources…" data-i18n-ph="search_ph">
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option>
+      </select>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <div class="notif">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<i id="notifCount">3</i></button>
+        <div class="dropdown" id="notifMenu" hidden>
+          <p>Demo notification: knowledge base updated (sample)</p>
+          <p>Demo notification: expert request received (sample)</p>
+          <p>Demo notification: new GI guidance added (sample)</p>
+        </div>
+      </div>
+      <div class="profile"><span class="avatar">KS</span><span class="pname">Kanishkq S</span></div>
+    </header>
+
+    <main>
+      <!-- 1. DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="hero glass">
+          <div>
+            <h1 data-i18n="welcome">Welcome to IP-SAKTI Sahayak</h1>
+            <p data-i18n="overview">A multilingual guide to Ayurveda intellectual property: patents, trademarks, copyright, GI, TKDL and benefit sharing. This is a frontend demo using sample data; it is not legal advice.</p>
+            <div class="row">
+              <button class="btn" data-go="assistant" data-i18n="btn_ask">Ask a question</button>
+              <button class="btn ghost" data-go="classify" data-i18n="btn_classify">Classify a formulation</button>
+              <button class="btn ghost" data-go="expert" data-i18n="btn_expert">Request expert help</button>
+            </div>
+          </div>
+          <div class="pillars"><span>Patent</span><span>Trademark</span><span>Copyright</span><span>GI</span><span>TKDL</span><span>ABS</span></div>
+        </div>
+
+        <div class="grid stats">
+          <div class="glass stat"><b data-count="0" id="statRes">0</b><span data-i18n="stat_res">Knowledge resources</span></div>
+          <div class="glass stat"><b data-count="6" id="statCat">0</b><span data-i18n="stat_cat">Legal categories</span></div>
+          <div class="glass stat"><b data-count="3" id="statLang">0</b><span data-i18n="stat_lang">Supported languages</span></div>
+          <div class="glass stat"><b data-count="9" id="statSrc">0</b><span data-i18n="stat_src">Listed sources</span></div>
+        </div>
+
+        <div class="grid two">
+          <div class="glass card"><h3 data-i18n="chart_q">Queries by topic (sample data)</h3><div class="bars" id="barChart"></div></div>
+          <div class="glass card"><h3 data-i18n="chart_d">Resource mix (sample data)</h3><div class="donut-wrap"><div class="donut" id="donut"></div><ul class="legend" id="legend"></ul></div></div>
+        </div>
+
+        <div class="grid two">
+          <div class="glass card"><h3 data-i18n="recent_q">Recent user queries</h3><ul class="list" id="recentQ"></ul></div>
+          <div class="glass card"><h3 data-i18n="recent_a">Recent activity</h3><ul class="list" id="activity"></ul></div>
+        </div>
+
+        <div class="glass card team">
+          <h3 data-i18n="team">Project team</h3>
+          <div class="row wrap"><span class="chip">Kanishkq S – 26CS355</span><span class="chip">Karthikeyan S – 26CS361</span><span class="chip">Kathiresan M – 26CS363</span></div>
+          <p class="muted">Problem Statement: SIH26045 · Ministry of Ayush · Frontend demo, sample data only.</p>
+        </div>
+      </section>
+
+      <!-- 2. AI LEGAL ASSISTANT -->
+      <section class="page" id="assistant">
+        <h2 data-i18n="nav_assistant">AI Legal Assistant</h2>
+        <p class="notice">Frontend demo: answers come from predefined sample data. No AI model or backend is connected.</p>
+        <div class="glass chat">
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="chips" id="suggest"></div>
+          <form id="chatForm" novalidate>
+            <select id="chatLang" aria-label="Answer language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select>
+            <input id="chatInput" placeholder="e.g. Can I patent a formulation from Charaka Samhita?" autocomplete="off">
+            <button class="btn" data-i18n="btn_send">Send</button>
+          </form>
+          <small class="err" id="chatErr"></small>
+        </div>
+      </section>
+
+      <!-- 3. FORMULATION CLASSIFICATION -->
+      <section class="page" id="classify">
+        <h2 data-i18n="nav_classify">Formulation Classification</h2>
+        <div class="grid two">
+          <form class="glass card form" id="classForm" novalidate>
+            <label>Product or formulation name<input name="name" required></label>
+            <label>Type<select name="type" required><option value="">Select…</option><option value="classical">Classical Ayurvedic formulation</option><option value="new">New formulation</option></select></label>
+            <label>Ingredients (comma separated)<textarea name="ingredients" rows="3" required></textarea></label>
+            <label>Intended purpose<input name="purpose" required></label>
+            <label>Existing traditional references<input name="refs" placeholder="e.g. Charaka Samhita, Ashtanga Hridayam"></label>
+            <small class="err" id="classErr"></small>
+            <button class="btn" data-i18n="btn_classify_now">Classify</button>
+          </form>
+          <div class="glass card" id="classResult"><h3>Sample result</h3><p class="muted">Fill the form to see a rule-based sample classification. It is not an official determination.</p></div>
+        </div>
+      </section>
+
+      <!-- 4. INTELLECTUAL PROPERTY -->
+      <section class="page" id="ip">
+        <h2 data-i18n="nav_ip">Intellectual Property</h2>
+        <div class="tabs" id="ipTabs"></div>
+        <div class="glass card" id="ipBody"></div>
+      </section>
+
+      <!-- 5. ABS -->
+      <section class="page" id="abs">
+        <h2 data-i18n="nav_abs">ABS &amp; Benefit Sharing</h2>
+        <div class="grid two" id="absCards"></div>
+        <div class="grid two">
+          <div class="glass card"><h3>Basic compliance checklist</h3><ul class="check" id="absList"></ul><div class="progress"><i id="absBar"></i></div><small id="absMsg" class="muted"></small></div>
+          <div class="glass card"><h3>Sample guidance</h3><p>If you plan to use a biological resource from India for research or commercial use, check whether prior approval from the National Biodiversity Authority is needed, record the source community and keep benefit-sharing terms in writing. Confirm the current rules with the authority or an expert.</p></div>
+        </div>
+      </section>
+
+      <!-- 7. KNOWLEDGE DATABASE -->
+      <section class="page" id="kb">
+        <h2 data-i18n="nav_kb">Knowledge Database</h2>
+        <div class="row wrap"><input id="kbSearch" type="search" placeholder="Search resources…" data-i18n-ph="search_ph"><select id="kbCat"></select></div>
+        <div class="grid three" id="kbList"></div>
+      </section>
+
+      <!-- 9. CITATION / TRUST -->
+      <section class="page" id="trust">
+        <h2 data-i18n="nav_trust">Source Verification</h2>
+        <div class="glass card abstain"><b>Abstention rule</b><p>If a question has no matching source in this sample set, the assistant declines to answer instead of inventing legal claims.</p>
+          <form id="trustForm" class="row"><input id="trustInput" placeholder="Try: Can I patent the moon?"><button class="btn ghost">Test</button></form><p id="trustOut"></p></div>
+        <div class="glass card table-wrap"><table><thead><tr><th>Source title</th><th>Organization</th><th>Category</th><th>Link</th><th>Status</th></tr></thead><tbody id="srcTable"></tbody></table></div>
+      </section>
+
+      <!-- 10. EXPERT -->
+      <section class="page" id="expert">
+        <h2 data-i18n="nav_expert">Expert Assistance</h2>
+        <p class="notice">Frontend demonstration: nothing is sent to a real expert.</p>
+        <form class="glass card form narrow" id="expForm" novalidate>
+          <label>Name<input name="name" required></label>
+          <label>Area of concern<select name="area" required><option value="">Select…</option><option>Patent</option><option>Trademark</option><option>Copyright</option><option>Geographical Indication</option><option>TKDL</option><option>ABS</option></select></label>
+          <label>Your question<textarea name="q" rows="4" required></textarea></label>
+          <small class="err" id="expErr"></small>
+          <button class="btn">Submit demo request</button>
+          <p class="success" id="expOk" hidden></p>
+        </form>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="settings">
+        <h2 data-i18n="nav_settings">Settings</h2>
+        <div class="glass card form narrow">
+          <label>Language<select id="setLang"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select></label>
+          <label class="inline"><input type="checkbox" id="setTheme"> Light mode</label>
+          <label class="inline"><input type="checkbox" id="setMotion" checked> Scroll animations</label>
+          <button class="btn ghost" id="clearBtn">Clear chat history</button>
+          <p class="muted">IP-SAKTI Sahayak · SIH26045 · Demo build, sample data.</p>
+        </div>
+      </section>
+      <footer class="foot">Informational demo only. Not legal advice. Verify with official sources and a qualified expert.</footer>
+    </main>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
